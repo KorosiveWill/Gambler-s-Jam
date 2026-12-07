@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ryomr8o03yd0"]
+
+[ext_resource type="Texture2D" uid="uid://d2vemnba2ci0w" path="res://art/arrows.png" id="1_snaos"]
+[ext_resource type="Script" uid="uid://b4v2b5dcf7nao" path="res://scripts/falling_key.gd" id="2_uuajb"]
+
+[node name="FallingKey" type="Sprite2D" unique_id=722763563]
+texture = ExtResource("1_snaos")
+hframes = 4
+vframes = 3
+frame = 4
+script = ExtResource("2_uuajb")
+
+[node name="DestroyTimer" type="Timer" parent="." unique_id=509094392]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="DestroyTimer" to="." method="_on_destroy_timer_timeout"]

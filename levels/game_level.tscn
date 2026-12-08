@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://wvoh3sckya0g"]
 
 [ext_resource type="PackedScene" uid="uid://l7kd2q0a6u4c" path="res://objects/key_listener.tscn" id="1_qc6i3"]
+[ext_resource type="Script" uid="uid://bf1vnufu7na6x" path="res://addons/midi/MidiPlayer.gd" id="2_sklrn"]
 
 [node name="GameLevel" type="Node2D" unique_id=1762597476]
 
@@ -33,3 +34,7 @@ hframes = 4
 vframes = 3
 frame = 3
 key_name = "button_R"
+
+[node name="MidiPlayer" type="Node" parent="." unique_id=416914964]
+script = ExtResource("2_sklrn")
+metadata/_custom_type_script = "uid://bf1vnufu7na6x"

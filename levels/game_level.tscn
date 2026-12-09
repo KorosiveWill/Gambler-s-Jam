@@ -1,40 +1,53 @@
 [gd_scene format=3 uid="uid://wvoh3sckya0g"]
 
+[ext_resource type="Script" uid="uid://1x0bovrafltv" path="res://levels/game_level.gd" id="1_d65c1"]
 [ext_resource type="PackedScene" uid="uid://l7kd2q0a6u4c" path="res://objects/key_listener.tscn" id="1_qc6i3"]
 [ext_resource type="Script" uid="uid://bf1vnufu7na6x" path="res://addons/midi/MidiPlayer.gd" id="2_sklrn"]
 
 [node name="GameLevel" type="Node2D" unique_id=1762597476]
+script = ExtResource("1_d65c1")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1131266670]
 position = Vector2(577, 325)
 
-[node name="KeyListener" parent="." unique_id=1547262309 instance=ExtResource("1_qc6i3")]
+[node name="left" parent="." unique_id=1547262309 instance=ExtResource("1_qc6i3")]
 position = Vector2(472, 610)
 hframes = 4
 vframes = 3
 key_name = "button_Q"
 
-[node name="KeyListener2" parent="." unique_id=206813230 instance=ExtResource("1_qc6i3")]
+[node name="down" parent="." unique_id=206813230 instance=ExtResource("1_qc6i3")]
 position = Vector2(542, 610)
 hframes = 4
 vframes = 3
 frame = 1
 key_name = "button_W"
 
-[node name="KeyListener3" parent="." unique_id=2070767578 instance=ExtResource("1_qc6i3")]
+[node name="up" parent="." unique_id=2070767578 instance=ExtResource("1_qc6i3")]
 position = Vector2(622, 610)
 hframes = 4
 vframes = 3
 frame = 2
 key_name = "button_E"
 
-[node name="KeyListener4" parent="." unique_id=290892831 instance=ExtResource("1_qc6i3")]
+[node name="right" parent="." unique_id=290892831 instance=ExtResource("1_qc6i3")]
 position = Vector2(692, 610)
 hframes = 4
 vframes = 3
 frame = 3
 key_name = "button_R"
 
-[node name="MidiPlayer" type="Node" parent="." unique_id=416914964]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1421703944]
+
+[node name="MidiPredictor" type="Node" parent="." unique_id=416914964]
 script = ExtResource("2_sklrn")
+file = "res://music/test.mid"
 metadata/_custom_type_script = "uid://bf1vnufu7na6x"
+
+[node name="MidiSong" type="Node" parent="." unique_id=594603526]
+script = ExtResource("2_sklrn")
+file = "res://music/test.mid"
+soundfont = "res://music/1115_Alaska.sf2"
+metadata/_custom_type_script = "uid://bf1vnufu7na6x"
+
+[connection signal="midi_event" from="MidiPredictor" to="." method="_on_midi_player_midi_event"]

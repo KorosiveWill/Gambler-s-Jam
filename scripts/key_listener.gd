@@ -3,6 +3,8 @@ extends Sprite2D
 @export var key_name: String = ""
 
 var falling_key_queue = []
+var action = 0
+
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed(key_name) and falling_key_queue.size() > 0:
@@ -18,6 +20,7 @@ func CreateFallingKey():
 
 
 func _on_random_spawn_timeout() -> void:
-	CreateFallingKey()
-	$randomSpawn.wait_time = randf_range(0.4,3)
-	$randomSpawn.start()
+	#CreateFallingKey()
+	#$randomSpawn.wait_time = randf_range(0.4,3)
+	#$randomSpawn.start()
+	pass

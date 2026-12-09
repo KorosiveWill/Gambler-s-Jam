@@ -11,6 +11,8 @@ func _init():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	global_position += Vector2(0,fall_speed)
+	if global_position.y == 610:
+		print("here")
 
 
 func Setup(target_x: float, target_frame : int):

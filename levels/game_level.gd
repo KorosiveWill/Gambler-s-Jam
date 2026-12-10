@@ -4,21 +4,41 @@ extends Node2D
 @onready var up: Sprite2D = $up
 @onready var right: Sprite2D = $right
 @onready var midi_player: MidiPlayer = $MidiPlayer
-@onready var song_player: AudioStreamPlayer2D = $SongPlayer
+@onready var song_player: AudioStreamPlayer = $SongPlayer
+@onready var midi_predictor: MidiPlayer = $midiPredictor
 
 @onready var listeners = [left,down,up,right]
-var fallspeed = 1
+var listenerDistance : float = 610.0
+var fall_speed: float = 5
 func _ready() -> void:
-	midi_player.note.connect(_on_note)
-	midi_player.link_audio_stream_player([song_player])
-	midi_player.play()
+	initSong(midi_player,song_player,10)
 
+func initSong(midi: MidiPlayer,ASP : AudioStreamPlayer, maxStartTime):
+
+	var firstNoteTime : float = -1.0
+	for note in midi_predictor.get_notes_around(0,0,maxStartTime or 10):
+		if note.channel >= 0 and note.channel <= 3:
+			if firstNoteTime == -1.0:
+				firstNoteTime = note.time
+	midi_predictor.note.connect(_on_note)
+	midi.note.connect(_on_music_note)
+	midi_predictor.play()
+	midi.link_audio_stream_player([ASP])
+	var fallTimeRecip = 5 * 60 / listenerDistance
+	var fallTime = 1 / fallTimeRecip
+	print(fallTime)
+	await get_tree().create_timer(firstNoteTime + fallTime).timeout
+	midi.play()
 func _on_note(event,track):
-	#Note tracks should be 2-5 (2 is leftmost listener, 5 is rightmost)
-	if track >= 2 and track <= 5:
-		var listenerNum = track - 2
+	if event.channel >= 0 and event.channel <= 3:
 		if (event['subtype'] == MIDI_MESSAGE_NOTE_ON): # note on
-			print("Now!")
+			listeners[event.channel].CreateFallingKey(fall_speed)
+		elif (event['subtype'] == MIDI_MESSAGE_NOTE_OFF): # note off
+			pass
+func _on_music_note(event,track):
+	if event.channel >= 0 and event.channel <= 3:
+		if (event['subtype'] == MIDI_MESSAGE_NOTE_ON): # note on
+			print("now!")
 		elif (event['subtype'] == MIDI_MESSAGE_NOTE_OFF): # note off
 			pass
 	

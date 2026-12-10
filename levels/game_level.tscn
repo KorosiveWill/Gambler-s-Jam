@@ -45,5 +45,8 @@ listenerNum = 4
 [node name="MidiPlayer" type="MidiPlayer" parent="." unique_id=1073118322]
 midi = ExtResource("3_n0b0m")
 
-[node name="SongPlayer" type="AudioStreamPlayer2D" parent="." unique_id=941295084]
+[node name="SongPlayer" type="AudioStreamPlayer" parent="." unique_id=1494740984]
 stream = ExtResource("4_2i5ty")
+
+[node name="midiPredictor" type="MidiPlayer" parent="." unique_id=273901948]
+midi = ExtResource("3_n0b0m")

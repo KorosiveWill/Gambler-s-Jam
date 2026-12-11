@@ -3,17 +3,49 @@ extends Sprite2D
 @export var key_name: String = ""
 @onready var game_level: Node2D = $".."
 @export var listenerNum: int
-var falling_key_queue = []
+@onready var hit_area: Area2D = $HitArea
 
+var firstNoteTimer #only used for early first note inputs
+var falling_key_queue = []
+var accuracies = {"Decent" = 1, "Good" = 0.9, "Great" = 0.7, "Perfect" = 0.5}
+var areasInside = {"Perfect" = false, "Great" = false, "Good" = false, "Decent" = false}
+
+
+func _ready() -> void:
+	firstNoteTimer = Timer.new()
+	firstNoteTimer.wait_time = game_level.fallTime
+	firstNoteTimer.one_shot = true
+	firstNoteTimer.autostart = true
+	add_child(firstNoteTimer)
+#Note inputs
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed(key_name) and falling_key_queue.size() > 0:
-		var key_to_pop = falling_key_queue.pop_front()
-		key_to_pop.queue_free()
-				
+		var bestArea
+		for area in areasInside:
+			if areasInside[area] == true:
+				bestArea = area
+				var key_to_pop = falling_key_queue.pop_front()
+				key_to_pop.queue_free()
+				#ADD HIT ANIMATIONS HERE
+				break
+			bestArea = "Miss"
+			#add lose points logic here
+		print(bestArea)
 func CreateFallingKey(fspeed):
 	var fk_inst = falling_key.instantiate()
 	fk_inst.fall_speed = fspeed
+	fk_inst.keyListener = self
 	get_tree().get_root().call_deferred("add_child",fk_inst)
 	fk_inst.Setup(position.x, frame + 4)
 	
 	falling_key_queue.push_back(fk_inst)
+
+func _on_hit_area_area_entered(area: Area2D) -> void:
+	for name in areasInside:
+		if name == area.name:
+			areasInside[name] = true
+
+func _on_hit_area_area_exited(area: Area2D) -> void:
+	for name in areasInside:
+		if name == area.name:
+			areasInside[name] = false

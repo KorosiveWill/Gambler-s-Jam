@@ -3,6 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://d2vemnba2ci0w" path="res://art/arrows.png" id="1_snaos"]
 [ext_resource type="Script" uid="uid://b4v2b5dcf7nao" path="res://scripts/falling_key.gd" id="2_uuajb"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fok2u"]
+size = Vector2(20, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uuajb"]
+size = Vector2(20, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j0jm1"]
+size = Vector2(20, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8qmlx"]
+size = Vector2(20, 112)
+
 [node name="FallingKey" type="Sprite2D" unique_id=722763563]
 texture = ExtResource("1_snaos")
 hframes = 4
@@ -10,8 +22,26 @@ vframes = 3
 frame = 4
 script = ExtResource("2_uuajb")
 
-[node name="DestroyTimer" type="Timer" parent="." unique_id=509094392]
-wait_time = 5.0
-one_shot = true
+[node name="Perfect" type="Area2D" parent="." unique_id=1615739538]
 
-[connection signal="timeout" from="DestroyTimer" to="." method="_on_destroy_timer_timeout"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Perfect" unique_id=1569418635]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_fok2u")
+
+[node name="Great" type="Area2D" parent="." unique_id=1660584081]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Great" unique_id=1285709405]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_uuajb")
+
+[node name="Good" type="Area2D" parent="." unique_id=973986824]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Good" unique_id=556291151]
+position = Vector2(0, -6.5)
+shape = SubResource("RectangleShape2D_j0jm1")
+
+[node name="Decent" type="Area2D" parent="." unique_id=574241772]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Decent" unique_id=879836036]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_8qmlx")

@@ -3,6 +3,20 @@
 [ext_resource type="Texture2D" uid="uid://d2vemnba2ci0w" path="res://art/arrows.png" id="1_2k37l"]
 [ext_resource type="Script" uid="uid://2hnm7grc1nh4" path="res://scripts/key_listener.gd" id="2_vgigu"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fok2u"]
+size = Vector2(50, 51)
+
 [node name="KeyListener" type="Sprite2D" unique_id=1547262309]
 texture = ExtResource("1_2k37l")
+hframes = 4
+vframes = 3
 script = ExtResource("2_vgigu")
+
+[node name="HitArea" type="Area2D" parent="." unique_id=482017511]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" unique_id=213224958]
+position = Vector2(1, -2.5)
+shape = SubResource("RectangleShape2D_fok2u")
+
+[connection signal="area_entered" from="HitArea" to="." method="_on_hit_area_area_entered"]
+[connection signal="area_exited" from="HitArea" to="." method="_on_hit_area_area_exited"]

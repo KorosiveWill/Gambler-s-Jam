@@ -13,40 +13,35 @@ position = Vector2(577, 325)
 
 [node name="left" parent="." unique_id=1547262309 instance=ExtResource("1_qc6i3")]
 position = Vector2(472, 610)
-hframes = 4
-vframes = 3
 key_name = "button_Q"
 listenerNum = 1
 
 [node name="down" parent="." unique_id=206813230 instance=ExtResource("1_qc6i3")]
 position = Vector2(542, 610)
-hframes = 4
-vframes = 3
 frame = 1
 key_name = "button_W"
 listenerNum = 2
 
 [node name="up" parent="." unique_id=2070767578 instance=ExtResource("1_qc6i3")]
 position = Vector2(622, 610)
-hframes = 4
-vframes = 3
 frame = 2
 key_name = "button_E"
 listenerNum = 3
 
 [node name="right" parent="." unique_id=290892831 instance=ExtResource("1_qc6i3")]
 position = Vector2(692, 610)
-hframes = 4
-vframes = 3
 frame = 3
 key_name = "button_R"
 listenerNum = 4
 
 [node name="MidiPlayer" type="MidiPlayer" parent="." unique_id=1073118322]
 midi = ExtResource("3_n0b0m")
+speed_scale = 0.5
 
 [node name="SongPlayer" type="AudioStreamPlayer" parent="." unique_id=1494740984]
 stream = ExtResource("4_2i5ty")
+pitch_scale = 0.5
 
 [node name="midiPredictor" type="MidiPlayer" parent="." unique_id=273901948]
 midi = ExtResource("3_n0b0m")
+speed_scale = 0.5

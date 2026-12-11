@@ -5,6 +5,9 @@
 [ext_resource type="MidiResource" uid="uid://dldl4rertnqg3" path="res://music/rythym game test.mid" id="3_n0b0m"]
 [ext_resource type="AudioStream" uid="uid://cc4wisitbushk" path="res://music/rythym game test.mp3" id="4_2i5ty"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_fok2u"]
+font_size = 30
+
 [node name="GameLevel" type="Node2D" unique_id=1762597476]
 script = ExtResource("1_d65c1")
 
@@ -45,3 +48,23 @@ pitch_scale = 0.5
 [node name="midiPredictor" type="MidiPlayer" parent="." unique_id=273901948]
 midi = ExtResource("3_n0b0m")
 speed_scale = 0.5
+
+[node name="Points" type="Label" parent="." unique_id=1432454131]
+offset_left = 859.0
+offset_top = 1.0
+offset_right = 1151.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 30
+text = "Points:"
+label_settings = SubResource("LabelSettings_fok2u")
+horizontal_alignment = 1
+
+[node name="ComboLabel" type="Label" parent="." unique_id=1089620237]
+offset_left = 856.0
+offset_top = 33.0
+offset_right = 1148.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 30
+text = "Combo:"
+label_settings = SubResource("LabelSettings_fok2u")
+horizontal_alignment = 1

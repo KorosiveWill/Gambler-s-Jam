@@ -13,6 +13,9 @@ func _physics_process(delta: float):
 	global_position.y += fall_speed
 	if global_position.y >= get_viewport().get_visible_rect().size.y:
 		keyListener.falling_key_queue.pop_front()
+		keyListener.game_level.points += keyListener.accuracies["Miss"]
+		keyListener.game_level.combo = 0
+		keyListener.game_level.updateStats()
 		queue_free()
 
 

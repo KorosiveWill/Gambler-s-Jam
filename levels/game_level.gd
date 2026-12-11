@@ -6,20 +6,57 @@ extends Node2D
 @onready var midi_player: MidiPlayer = $MidiPlayer
 @onready var song_player: AudioStreamPlayer = $SongPlayer
 @onready var midi_predictor: MidiPlayer = $midiPredictor
+@onready var points_label: Label = $Points
+@onready var combo_label: Label = $ComboLabel
 
 @onready var listeners = [left,down,up,right]
 @onready var nextNote = [-1,-1,-1,-1] #contains times in songPlayer for the next note
 @onready var nextNextNote = [-1,-1,-1,-1] #used incase note passes listener without being pressed
 var listenerDistance : float = 610.0
+const MASTER_SPEED = 5
+const MASTER_TRACKS = 4
+const MASTER_FAKES = false #if there should be fake notes included
 var fall_speed: float = 5
+var tracks = 4
+var fakes = false
 var fallTimeRecip = fall_speed * 60 / listenerDistance
 var fallTime = 1 / fallTimeRecip
 
 var songBegan
 
-func _physics_process(delta: float) -> void:
-	pass
-	
+var points : int = 0
+var point_multiplier = 1
+
+var combo = 0
+var comboLevel : String = "1":
+	set(value):
+		comboLevel = str(clamp(int(value),1,11))
+var comboDifferenceMade = false
+var comboLevels = {"11" : 11, "10": 10, "9": 9, "8": 8, "7": 7, "6": 6, "5": 5, "4": 4, "3": 3, "2": 2, "1": 0}
+
+func updateStats():	
+	points_label.text = "Points: " + str(points)
+	for level in comboLevels:
+		if combo >= comboLevels[level]:
+			comboLevel = level
+			break
+	combo_label.text = "Combo: " + str(combo) + " Level: " + comboLevel
+	#update difficulty logic
+	match comboLevel:
+		"1": #reset everything
+			fall_speed = MASTER_SPEED
+			fakes = MASTER_FAKES
+			tracks = MASTER_TRACKS
+		"2","4","6","8","10": #increase speed
+			fall_speed += 1
+		"5","11":
+			#add more notes
+			pass
+		"3","7","9":
+			#gimmick notes
+			pass
+		
+	print(fall_speed)
 func _ready() -> void:
 	initSong(midi_player,song_player,10)
 	

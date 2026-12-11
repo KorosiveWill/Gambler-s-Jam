@@ -7,9 +7,8 @@ extends Sprite2D
 
 var firstNoteTimer #only used for early first note inputs
 var falling_key_queue = []
-var accuracies = {"Decent" = 1, "Good" = 0.9, "Great" = 0.7, "Perfect" = 0.5}
+var accuracies = {"Miss" = -300, "Decent" = 20, "Good" = 50, "Great" = 100, "Perfect" = 150}
 var areasInside = {"Perfect" = false, "Great" = false, "Good" = false, "Decent" = false}
-
 
 func _ready() -> void:
 	firstNoteTimer = Timer.new()
@@ -27,9 +26,14 @@ func _process(delta: float) -> void:
 				var key_to_pop = falling_key_queue.pop_front()
 				key_to_pop.queue_free()
 				#ADD HIT ANIMATIONS HERE
+				game_level.combo += 1
+				game_level.updateStats()
 				break
+		if bestArea == null:
 			bestArea = "Miss"
-			#add lose points logic here
+			game_level.combo = 0
+			game_level.updateStats()
+		game_level.points += accuracies[bestArea] * game_level.point_multiplier
 		print(bestArea)
 func CreateFallingKey(fspeed):
 	var fk_inst = falling_key.instantiate()

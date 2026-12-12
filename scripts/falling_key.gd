@@ -1,6 +1,6 @@
 extends Sprite2D
 
-@export var fall_speed: float = 5
+@export var fall_speed: float = 300
 var init_y_position : float = -3
 var keyListener
 #true if falling key has passed the allowed input frame
@@ -10,8 +10,9 @@ func _init():
 	set_process(false)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float):
+	fall_speed = keyListener.game_level.fall_speed
 	global_position.y += fall_speed
-	if global_position.y >= get_viewport().get_visible_rect().size.y:
+	if global_position.y >= get_viewport().get_visible_rect().size.y and keyListener.game_level.gameLost == false:
 		keyListener.falling_key_queue.pop_front()
 		keyListener.game_level.points += keyListener.accuracies["Miss"]
 		keyListener.game_level.combo = 0
@@ -22,5 +23,6 @@ func _physics_process(delta: float):
 func Setup(target_x: float, target_frame : int):
 	global_position = Vector2(target_x,init_y_position)
 	frame = target_frame
+	#add idle animations for the keys here
 	
 	set_process(true)

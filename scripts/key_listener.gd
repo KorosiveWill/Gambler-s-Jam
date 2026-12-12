@@ -18,7 +18,7 @@ func _ready() -> void:
 	add_child(firstNoteTimer)
 #Note inputs
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed(key_name) and falling_key_queue.size() > 0:
+	if Input.is_action_just_pressed(key_name) and falling_key_queue.size() > 0 and game_level.gameLost == false:
 		var bestArea
 		for area in areasInside:
 			if areasInside[area] == true:
@@ -34,7 +34,7 @@ func _process(delta: float) -> void:
 			game_level.combo = 0
 			game_level.updateStats()
 		game_level.points += accuracies[bestArea] * game_level.point_multiplier
-		print(bestArea)
+		#print(bestArea)
 func CreateFallingKey(fspeed):
 	var fk_inst = falling_key.instantiate()
 	fk_inst.fall_speed = fspeed

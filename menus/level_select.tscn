@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bv4ainlk5ut3o"]
+
+[ext_resource type="Script" uid="uid://c22gs2yrqn87f" path="res://menus/level_select.gd" id="1_x5a0v"]
+
+[node name="level_select" type="Node2D" unique_id=1117664603]
+script = ExtResource("1_x5a0v")
+
+[node name="Play" type="Button" parent="." unique_id=1754994707]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Level 1"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=990251910]
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]

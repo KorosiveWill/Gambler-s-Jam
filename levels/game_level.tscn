@@ -2,19 +2,8 @@
 
 [ext_resource type="Script" uid="uid://1x0bovrafltv" path="res://scripts/game_level.gd" id="1_d65c1"]
 [ext_resource type="PackedScene" uid="uid://l7kd2q0a6u4c" path="res://objects/key_listener.tscn" id="1_qc6i3"]
-
-[sub_resource type="MidiResource" id="MidiResource_2dpc6"]
-track_count = -508368184
-division = 7078000
-division_type = 7929953
-smpte_fps = 7471205
-smpte_ticks_per_frame = 6553695
-tempo = 7602273
-
-[sub_resource type="MidiResource" id="MidiResource_sklrn"]
-track_count = -844811767
-smpte_fps = -624453200
-tempo = 1778426513
+[ext_resource type="MidiResource" uid="uid://dta82vw5rev5p" path="res://music/MusicBox-1.mid" id="3_d65c1"]
+[ext_resource type="MidiResource" uid="uid://c3at6kbwkamki" path="res://music/MusicBox-3.mid" id="4_n0b0m"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fok2u"]
 font_size = 30
@@ -49,13 +38,10 @@ key_name = "button_R"
 listenerNum = 4
 
 [node name="MidiPlayer" type="MidiPlayer" parent="." unique_id=1073118322]
-midi = SubResource("MidiResource_2dpc6")
+midi = ExtResource("3_d65c1")
 
 [node name="SongPlayer" type="AudioStreamPlayer" parent="." unique_id=1494740984]
 volume_db = -6.0
-
-[node name="midiPredictor" type="MidiPlayer" parent="." unique_id=273901948]
-midi = SubResource("MidiResource_sklrn")
 
 [node name="Points" type="Label" parent="." unique_id=1432454131]
 offset_left = 859.0
@@ -76,3 +62,9 @@ theme_override_font_sizes/font_size = 30
 text = "Combo:"
 label_settings = SubResource("LabelSettings_fok2u")
 horizontal_alignment = 1
+
+[node name="MidiPredictor1" type="MidiPlayer" parent="." unique_id=1939143102]
+midi = ExtResource("3_d65c1")
+
+[node name="MidiPredictor3" type="MidiPlayer" parent="." unique_id=387272511]
+midi = ExtResource("4_n0b0m")

@@ -5,13 +5,14 @@ extends Node2D
 @onready var right: Sprite2D = $right
 @onready var midi_player: MidiPlayer = $MidiPlayer
 @onready var song_player: AudioStreamPlayer = $SongPlayer
-@onready var midi_predictor: MidiPlayer = $midiPredictor
+var midi_predictor
 @onready var points_label: Label = $Points
 @onready var combo_label: Label = $ComboLabel
 
 var currentLevel = "-1"
 var songFiles = ["res://music/MusicBox-1.wav", "", "res://music/MusicBox-3.wav"]
 var midiFiles = ["res://music/MusicBox-1.mid", "", "res://music/MusicBox-3.mid"]
+@onready var midiPredictors = [$MidiPredictor1, "",$MidiPredictor3]
 
 @onready var listeners = [left,down,up,right]
 var listenerDistance : float = 610.0
@@ -69,17 +70,12 @@ func updateStats():
 			pass
 func _ready() -> void:
 	currentLevel = PlayerData.currentLevel
+	midi_predictor = midiPredictors[int(currentLevel) -1]
 	midi_player.midi.load_file(midiFiles[int(currentLevel) - 1])
-	midi_predictor.midi.load_file(midiFiles[int(currentLevel) - 1])
 	song_player.stream = load(songFiles[int(currentLevel)-1])
-	initSong(midi_player,song_player,100)
+	initSong(midi_player,song_player)
 	midi_player.finished.connect(gameWon)
-func initSong(midi: MidiPlayer,ASP : AudioStreamPlayer, maxStartTime):
-	var firstNoteTime : float = -1.0
-	for note in midi_predictor.get_notes_around(0,0,maxStartTime):
-		if note.channel >= 0 and note.channel <= tracks - 1:
-			if firstNoteTime == -1.0:
-				firstNoteTime = note.time
+func initSong(midi: MidiPlayer,ASP : AudioStreamPlayer):
 	midi_predictor.note.connect(_on_note)
 	#midi.note.connect(_on_music_note) not needed 
 	midi_predictor.play()
@@ -89,6 +85,7 @@ func initSong(midi: MidiPlayer,ASP : AudioStreamPlayer, maxStartTime):
 	songBegan = true
 func _on_note(event,track):
 	#THIS IS FOR THE PREDICTOR
+	print(event.channel)
 	if event.channel >= 0 and event.channel <= tracks - 1:
 		if (event['subtype'] == MIDI_MESSAGE_NOTE_ON): # note on
 			var listenerNum

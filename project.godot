@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Crank till 11"
-run/main_scene="uid://wvoh3sckya0g"
+run/main_scene="uid://bv4ainlk5ut3o"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

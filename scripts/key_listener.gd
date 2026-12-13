@@ -28,10 +28,12 @@ func _process(delta: float) -> void:
 				#ADD HIT ANIMATIONS HERE
 				game_level.combo += 1
 				game_level.updateStats()
+				game_level.music_box.play("crank")
 				break
 		if bestArea == null:
 			bestArea = "Miss"
 			game_level.combo = 0
+			game_level.music_box.pause()
 			game_level.updateStats()
 			falling_key_queue.front().miss()
 		print(game_level.point_multiplier /3)

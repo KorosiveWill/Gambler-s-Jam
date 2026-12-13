@@ -2,15 +2,193 @@
 
 [ext_resource type="Script" uid="uid://1x0bovrafltv" path="res://scripts/game_level.gd" id="1_d65c1"]
 [ext_resource type="PackedScene" uid="uid://l7kd2q0a6u4c" path="res://objects/key_listener.tscn" id="1_qc6i3"]
+[ext_resource type="Texture2D" uid="uid://nqam0huivkyl" path="res://art/BG.png" id="2_wtvao"]
 [ext_resource type="MidiResource" uid="uid://dta82vw5rev5p" path="res://music/MusicBox-1.mid" id="3_d65c1"]
 [ext_resource type="MidiResource" uid="uid://c3at6kbwkamki" path="res://music/MusicBox-3.mid" id="4_n0b0m"]
 [ext_resource type="MidiResource" uid="uid://dmpdpkkk46acg" path="res://music/MusicBox-2.mid" id="5_2i5ty"]
+[ext_resource type="Texture2D" uid="uid://doif6g57q13v7" path="res://art/musicBox.png" id="7_smvv8"]
+[ext_resource type="Texture2D" uid="uid://c17umshe6eid7" path="res://art/comboText.png" id="8_5kejm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kejm"]
+atlas = ExtResource("7_smvv8")
+region = Rect2(0, 0, 282, 234)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3n7cs"]
+atlas = ExtResource("7_smvv8")
+region = Rect2(282, 0, 282, 234)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p4sme"]
+atlas = ExtResource("7_smvv8")
+region = Rect2(564, 0, 282, 234)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6325"]
+atlas = ExtResource("7_smvv8")
+region = Rect2(846, 0, 282, 234)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egnn0"]
+atlas = ExtResource("7_smvv8")
+region = Rect2(0, 234, 282, 234)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkcp4"]
+atlas = ExtResource("7_smvv8")
+region = Rect2(282, 234, 282, 234)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8r0f"]
+atlas = ExtResource("7_smvv8")
+region = Rect2(564, 234, 282, 234)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwwuo"]
+atlas = ExtResource("7_smvv8")
+region = Rect2(846, 234, 282, 234)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7yt8"]
+atlas = ExtResource("7_smvv8")
+region = Rect2(0, 468, 282, 234)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jyjt4"]
+atlas = ExtResource("7_smvv8")
+region = Rect2(282, 468, 282, 234)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gehph"]
+atlas = ExtResource("7_smvv8")
+region = Rect2(564, 468, 282, 234)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmvb7"]
+atlas = ExtResource("7_smvv8")
+region = Rect2(846, 468, 282, 234)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1cdv"]
+atlas = ExtResource("7_smvv8")
+region = Rect2(0, 702, 282, 234)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fok2u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kejm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3n7cs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p4sme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6325")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_egnn0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkcp4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8r0f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwwuo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7yt8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jyjt4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gehph")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmvb7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1cdv")
+}],
+"loop": 1,
+"name": &"crank",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rs00r"]
+atlas = ExtResource("8_5kejm")
+region = Rect2(0, 0, 554, 394)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2bx2d"]
+atlas = ExtResource("8_5kejm")
+region = Rect2(554, 0, 554, 394)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4edbn"]
+atlas = ExtResource("8_5kejm")
+region = Rect2(1108, 0, 554, 394)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_876hk"]
+atlas = ExtResource("8_5kejm")
+region = Rect2(1662, 0, 554, 394)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgcik"]
+atlas = ExtResource("8_5kejm")
+region = Rect2(0, 394, 554, 394)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwws4"]
+atlas = ExtResource("8_5kejm")
+region = Rect2(554, 394, 554, 394)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8wxet"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rs00r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2bx2d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4edbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_876hk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgcik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwws4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fok2u"]
-font_size = 30
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5kejm"]
+font_size = 50
+font_color = Color(0.964325, 0.9656125, 0.9597897, 1)
+outline_color = Color(0.9582984, 0.9241074, 0.9813419, 1)
 
 [node name="GameLevel" type="Node2D" unique_id=1762597476]
 script = ExtResource("1_d65c1")
+
+[node name="Control" type="Control" parent="." unique_id=1615420817]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1150.0
+offset_bottom = 648.0
+
+[node name="bg" type="TextureRect" parent="Control" unique_id=1203460150]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.9999924
+offset_top = 3.9999924
+offset_right = 133.0
+offset_bottom = 156.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_wtvao")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1131266670]
 position = Vector2(577, 325)
@@ -44,26 +222,6 @@ midi = ExtResource("3_d65c1")
 [node name="SongPlayer" type="AudioStreamPlayer" parent="." unique_id=1494740984]
 volume_db = -6.0
 
-[node name="Points" type="Label" parent="." unique_id=1432454131]
-offset_left = 859.0
-offset_top = 1.0
-offset_right = 1151.0
-offset_bottom = 88.0
-theme_override_font_sizes/font_size = 30
-text = "Points:"
-label_settings = SubResource("LabelSettings_fok2u")
-horizontal_alignment = 1
-
-[node name="ComboLabel" type="Label" parent="." unique_id=1089620237]
-offset_left = 856.0
-offset_top = 33.0
-offset_right = 1148.0
-offset_bottom = 120.0
-theme_override_font_sizes/font_size = 30
-text = "Combo:"
-label_settings = SubResource("LabelSettings_fok2u")
-horizontal_alignment = 1
-
 [node name="MidiPredictor1" type="MidiPlayer" parent="." unique_id=1939143102]
 midi = ExtResource("3_d65c1")
 
@@ -72,3 +230,44 @@ midi = ExtResource("4_n0b0m")
 
 [node name="MidiPredictor2" type="MidiPlayer" parent="." unique_id=1397509225]
 midi = ExtResource("5_2i5ty")
+
+[node name="musicBox" type="AnimatedSprite2D" parent="." unique_id=252314895]
+position = Vector2(645, 467)
+sprite_frames = SubResource("SpriteFrames_fok2u")
+animation = &"crank"
+
+[node name="combotext" type="AnimatedSprite2D" parent="." unique_id=1781770424]
+position = Vector2(958, 130)
+sprite_frames = SubResource("SpriteFrames_8wxet")
+
+[node name="ComboLabel" type="Label" parent="." unique_id=1089620237]
+offset_left = 1009.00006
+offset_top = 116.0
+offset_right = 1110.9504
+offset_bottom = 167.0
+rotation = 0.17453292
+theme_override_font_sizes/font_size = 60
+text = "0"
+label_settings = SubResource("LabelSettings_fok2u")
+horizontal_alignment = 1
+
+[node name="levelLabel" type="Label" parent="." unique_id=591816658]
+offset_left = 969.0
+offset_top = 172.00002
+offset_right = 1070.9502
+offset_bottom = 223.00002
+rotation = 0.08726646
+theme_override_font_sizes/font_size = 60
+text = "0"
+label_settings = SubResource("LabelSettings_fok2u")
+horizontal_alignment = 1
+
+[node name="Points" type="Label" parent="." unique_id=1432454131]
+offset_left = 999.0
+offset_top = 597.0
+offset_right = 1155.0
+offset_bottom = 648.0
+theme_override_font_sizes/font_size = 30
+text = "Points: 0"
+label_settings = SubResource("LabelSettings_5kejm")
+horizontal_alignment = 1

@@ -8,6 +8,8 @@ extends Node2D
 var midi_predictor
 @onready var points_label: Label = $Points
 @onready var combo_label: Label = $ComboLabel
+@onready var music_box: AnimatedSprite2D = $musicBox
+@onready var level_label: Label = $levelLabel
 
 var currentLevel = "-1"
 var songFiles = ["res://music/MusicBox-1.wav", "res://music/MusicBox-2.wav", "res://music/MusicBox-3.wav"]
@@ -33,6 +35,7 @@ var losePoints = -2000
 var gameLost = false
 var speedIncrement = 0
 
+
 var combo = 0
 var comboLevel : String = "1":
 	set(value):
@@ -52,7 +55,8 @@ func updateStats():
 		if combo >= comboLevels[level]:
 			comboLevel = level
 			break
-	combo_label.text = "Combo: " + str(combo) + " Level: " + comboLevel
+	combo_label.text = str(combo)
+	level_label.text = comboLevel
 	#update difficulty logic
 	match comboLevel:
 		"1": #reset everything

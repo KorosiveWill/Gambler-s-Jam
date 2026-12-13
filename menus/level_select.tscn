@@ -1,9 +1,24 @@
 [gd_scene format=3 uid="uid://bv4ainlk5ut3o"]
 
 [ext_resource type="Script" uid="uid://c22gs2yrqn87f" path="res://menus/level_select.gd" id="1_x5a0v"]
+[ext_resource type="Texture2D" uid="uid://b2vof6qxnowso" path="res://art/GearsBg(ForMM.png" id="2_a00cd"]
 
 [node name="level_select" type="Node2D" unique_id=1117664603]
 script = ExtResource("1_x5a0v")
+
+[node name="Control" type="Control" parent="." unique_id=719590106]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 580.0
+offset_bottom = 322.0
+
+[node name="bg" type="TextureRect" parent="Control" unique_id=64719770]
+layout_mode = 0
+offset_right = 1149.0
+offset_bottom = 651.0
+texture = ExtResource("2_a00cd")
 
 [node name="Play" type="Button" parent="." unique_id=1754994707]
 anchors_preset = 15

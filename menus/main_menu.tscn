@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://iqn0dj3k68df" path="res://scripts/main_menu.gd" id="1_8gy84"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fok2u"]
-font_size = 50
+font_size = 150
 
 [node name="Main Menu" type="Control" unique_id=1340796272]
 layout_mode = 3
@@ -35,8 +35,9 @@ offset_top = 20.0
 offset_right = 150.0
 offset_bottom = 69.0
 grow_horizontal = 2
-text = "Crank to 11!"
+text = "Wind Up"
 label_settings = SubResource("LabelSettings_fok2u")
+horizontal_alignment = 1
 
 [node name="play" type="Button" parent="." unique_id=1304615568]
 layout_mode = 1

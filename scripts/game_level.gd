@@ -9,6 +9,10 @@ extends Node2D
 @onready var points_label: Label = $Points
 @onready var combo_label: Label = $ComboLabel
 
+var currentLevel = "-1"
+var songFiles = ["res://music/MusicBox-1.wav", "", "res://music/MusicBox-3.wav"]
+var midiFiles = ["res://music/MusicBox-1.mid", "", "res://music/MusicBox-3.mid"]
+
 @onready var listeners = [left,down,up,right]
 var listenerDistance : float = 610.0
 const MASTER_SPEED = 5
@@ -51,30 +55,36 @@ func updateStats():
 			fakes = MASTER_FAKES
 			tracks = MASTER_TRACKS
 		"2","4","6","8","10": #increase speed
-			fall_speed += 1
+			#fall_speed += 1
+			pass
 		"5","11":
 			if comboLevel == "5":
-				tracks = 8
+				#tracks = 8
+				pass
 			if comboLevel == "11":
-				tracks = 12
+				#tracks = 12
+				pass
 		"3","7","9":
 			#gimmick notes
 			pass
 func _ready() -> void:
-	initSong(midi_player,song_player,10)
+	currentLevel = PlayerData.currentLevel
+	midi_player.midi.load_file(midiFiles[int(currentLevel) - 1])
+	midi_predictor.midi.load_file(midiFiles[int(currentLevel) - 1])
+	song_player.stream = load(songFiles[int(currentLevel)-1])
+	initSong(midi_player,song_player,100)
 	midi_player.finished.connect(gameWon)
-	
 func initSong(midi: MidiPlayer,ASP : AudioStreamPlayer, maxStartTime):
 	var firstNoteTime : float = -1.0
-	for note in midi_predictor.get_notes_around(0,0,maxStartTime or 10):
+	for note in midi_predictor.get_notes_around(0,0,maxStartTime):
 		if note.channel >= 0 and note.channel <= tracks - 1:
 			if firstNoteTime == -1.0:
 				firstNoteTime = note.time
 	midi_predictor.note.connect(_on_note)
 	#midi.note.connect(_on_music_note) not needed 
 	midi_predictor.play()
+	await get_tree().create_timer(fallTime).timeout
 	midi.link_audio_stream_player([ASP])
-	await get_tree().create_timer(firstNoteTime + fallTime).timeout
 	midi.play()
 	songBegan = true
 func _on_note(event,track):
@@ -85,11 +95,10 @@ func _on_note(event,track):
 			if event.channel < 12:
 				listenerNum = event.channel % 4
 				listeners[listenerNum].CreateFallingKey(fall_speed)
-			elif event.channel < 16: # for other types of note, first fake notes
+			elif event.channel < 16: # for other types of note, first fake not
 				print("fake note!")
 		elif (event['subtype'] == MIDI_MESSAGE_NOTE_OFF): # note off
 			pass
-
 func lost():
 	print("You lost!")
 	midi_player.stop()
@@ -97,4 +106,4 @@ func lost():
 	gameLost = true
 	#add future lose logic here
 func gameWon():
-	print("you won!")
+	PlayerData.updateValues(currentLevel,points)

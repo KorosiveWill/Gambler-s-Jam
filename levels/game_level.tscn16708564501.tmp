@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://wvoh3sckya0g"]
+
+[ext_resource type="Script" uid="uid://1x0bovrafltv" path="res://scripts/game_level.gd" id="1_d65c1"]
+[ext_resource type="PackedScene" uid="uid://l7kd2q0a6u4c" path="res://objects/key_listener.tscn" id="1_qc6i3"]
+[ext_resource type="MidiResource" uid="uid://c3at6kbwkamki" path="res://music/MusicBox-3.mid" id="3_n0b0m"]
+[ext_resource type="AudioStream" uid="uid://cvn0fya14pqor" path="res://music/MusicBox-3.wav" id="4_2i5ty"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fok2u"]
+font_size = 30
+
+[node name="GameLevel" type="Node2D" unique_id=1762597476]
+script = ExtResource("1_d65c1")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1131266670]
+position = Vector2(577, 325)
+
+[node name="left" parent="." unique_id=1547262309 instance=ExtResource("1_qc6i3")]
+position = Vector2(472, 610)
+key_name = "button_Q"
+listenerNum = 1
+
+[node name="down" parent="." unique_id=206813230 instance=ExtResource("1_qc6i3")]
+position = Vector2(542, 610)
+frame = 1
+key_name = "button_W"
+listenerNum = 2
+
+[node name="up" parent="." unique_id=2070767578 instance=ExtResource("1_qc6i3")]
+position = Vector2(622, 610)
+frame = 2
+key_name = "button_E"
+listenerNum = 3
+
+[node name="right" parent="." unique_id=290892831 instance=ExtResource("1_qc6i3")]
+position = Vector2(692, 610)
+frame = 3
+key_name = "button_R"
+listenerNum = 4
+
+[node name="MidiPlayer" type="MidiPlayer" parent="." unique_id=1073118322]
+midi = ExtResource("3_n0b0m")
+
+[node name="SongPlayer" type="AudioStreamPlayer" parent="." unique_id=1494740984]
+stream = ExtResource("4_2i5ty")
+volume_db = -6.0
+
+[node name="midiPredictor" type="MidiPlayer" parent="." unique_id=273901948]
+midi = ExtResource("3_n0b0m")
+
+[node name="Points" type="Label" parent="." unique_id=1432454131]
+offset_left = 859.0
+offset_top = 1.0
+offset_right = 1151.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 30
+text = "Points:"
+label_settings = SubResource("LabelSettings_fok2u")
+horizontal_alignment = 1
+
+[node name="ComboLabel" type="Label" parent="." unique_id=1089620237]
+offset_left = 856.0
+offset_top = 33.0
+offset_right = 1148.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 30
+text = "Combo:"
+label_settings = SubResource("LabelSettings_fok2u")
+horizontal_alignment = 1

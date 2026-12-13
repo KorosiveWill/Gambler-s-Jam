@@ -1,0 +1,14 @@
+[remap]
+
+importer="com.nlaha.godotmidi"
+type="MidiResource"
+uid="uid://dta82vw5rev5p"
+path="res://.godot/imported/MusicBox-1.mid-377a3973a17b63d4ee48cec4d317e53f.res"
+
+[deps]
+
+source_file="res://music/MusicBox-1.mid"
+dest_files=["res://.godot/imported/MusicBox-1.mid-377a3973a17b63d4ee48cec4d317e53f.res"]
+
+[params]
+

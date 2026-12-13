@@ -18,6 +18,7 @@ offset_bottom = 322.0
 layout_mode = 0
 offset_right = 1149.0
 offset_bottom = 651.0
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("2_a00cd")
 
 [node name="Play" type="Button" parent="." unique_id=1754994707]

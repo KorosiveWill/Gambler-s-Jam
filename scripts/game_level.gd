@@ -10,6 +10,7 @@ var midi_predictor
 @onready var combo_label: Label = $ComboLabel
 @onready var music_box: AnimatedSprite2D = $musicBox
 @onready var level_label: Label = $levelLabel
+@onready var flame: AnimatedSprite2D = $flame
 
 var currentLevel = "-1"
 var songFiles = ["res://music/MusicBox-1.wav", "res://music/MusicBox-2.wav", "res://music/MusicBox-3.wav"]
@@ -58,8 +59,9 @@ func updateStats():
 	combo_label.text = str(combo)
 	level_label.text = comboLevel
 	#update difficulty logic
+	flame.visible = false
 	match comboLevel:
-		"1": #reset everything
+		"1": #reset everything  
 			fall_speed = MASTER_SPEED
 			fakes = MASTER_FAKES
 			tracks = MASTER_TRACKS
@@ -71,11 +73,14 @@ func updateStats():
 				fall_speed += speedIncrement
 			if comboLevel == "11":
 				fall_speed += speedIncrement
+				flame.visible = true
+				flame.play("default")
 		"3","7","9":
 			fall_speed += speedIncrement
 	fallTimeRecip = fall_speed * 60 / listenerDistance #this is not the best way to do this but no time
 	fallTime = 1 / fallTimeRecip
 func _ready() -> void:
+	flame.visible = false
 	currentLevel = PlayerData.currentLevel
 	midi_predictor = midiPredictors[int(currentLevel) -1]
 	midi_player.midi.load_file(midiFiles[int(currentLevel) - 1])

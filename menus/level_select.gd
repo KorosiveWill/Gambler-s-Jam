@@ -15,7 +15,7 @@ func _input(event: InputEvent) -> void:
 			level = str(clamp(int(level) - 1,1,3))
 			cooldown = true
 		playButton.text = "Level " + level
-		highscore.text = "High Score "  + str(PlayerData.levels[level][2])
+		highscore.text = "High Score: "  + str(PlayerData.levels[level][2])
 		if cooldown:
 			await get_tree().create_timer(cdTime).timeout
 			cooldown = false

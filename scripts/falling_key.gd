@@ -21,14 +21,14 @@ func _physics_process(delta: float):
 		queue_free()
 
 func miss():
-	#var name
-	#match self.listenerNum:
-		#1: name = "left"
-		#2: name = "down"
-		#3: name = "up"
-		#4: name = "right"
-	#var animName = "miss_" + name
-	#animation_player.play(animName)
+	var name
+	match keyListener.listenerNum:
+		1: name = "left"
+		2: name = "down"
+		3: name = "up"
+		4: name = "right"
+	var animName = "miss_" + name
+	animation_player.play(animName)
 	pass
 func Setup(target_x: float, target_frame : int):
 	global_position = Vector2(target_x,init_y_position)

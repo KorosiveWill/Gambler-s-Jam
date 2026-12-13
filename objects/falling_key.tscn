@@ -30,6 +30,22 @@ tracks/0/keys = {
 "values": [15]
 }
 
+[sub_resource type="Animation" id="Animation_8qmlx"]
+resource_name = "miss_down"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11278235, 0.24027544, 0.3518319, 0.4523553),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [11, 6, 2, 6, 11]
+}
+
 [sub_resource type="Animation" id="Animation_j0jm1"]
 resource_name = "miss_left"
 length = 0.5
@@ -46,10 +62,45 @@ tracks/0/keys = {
 "values": [15, 7, 3, 7, 15]
 }
 
+[sub_resource type="Animation" id="Animation_854sf"]
+resource_name = "miss_right"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.40955982),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [9, 4, 0, 4, 9]
+}
+
+[sub_resource type="Animation" id="Animation_htd7m"]
+resource_name = "miss_up"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.40955982),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [10, 5, 1, 5, 10]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8qmlx"]
 _data = {
 &"RESET": SubResource("Animation_uuajb"),
-&"miss_left": SubResource("Animation_j0jm1")
+&"miss_down": SubResource("Animation_8qmlx"),
+&"miss_left": SubResource("Animation_j0jm1"),
+&"miss_right": SubResource("Animation_854sf"),
+&"miss_up": SubResource("Animation_htd7m")
 }
 
 [node name="FallingKey" type="Sprite2D" unique_id=722763563]

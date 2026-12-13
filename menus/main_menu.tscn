@@ -27,14 +27,15 @@ color = Color(0.046718344, 0.22842473, 0.37659484, 1)
 
 [node name="title" type="Label" parent="." unique_id=1028499330]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -150.0
+offset_top = 20.0
 offset_right = 150.0
 offset_bottom = 69.0
 grow_horizontal = 2
-text = "Game Name"
+text = "Crank to 11!"
 label_settings = SubResource("LabelSettings_fok2u")
 
 [node name="play" type="Button" parent="." unique_id=1304615568]

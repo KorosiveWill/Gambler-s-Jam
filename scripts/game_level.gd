@@ -39,13 +39,15 @@ var comboLevel : String = "1":
 		comboLevel = str(clamp(int(value),1,11))
 		point_multiplier = int(comboLevel)
 var comboDifferenceMade = false
-var comboLevels = {"11" : 80, "10": 60, "9": 50, "8": 8, "7": 45, "6": 40, "5": 35, "4": 30, "3": 20, "2": 10, "1": 0}
+var comboLevels = {"11" : 80, "10": 60, "9": 55, "8": 50, "7": 45, "6": 40, "5": 35, "4": 30, "3": 20, "2": 10, "1": 0}
 
 func updateStats():	
 	points_label.text = "Points: " + str(points)
 	if points < losePoints:
 		#LOSING LOGIC
 		lost()
+	if combo == 0:
+		comboLevel == "1"
 	for level in comboLevels:
 		if combo >= comboLevels[level]:
 			comboLevel = level
@@ -101,6 +103,8 @@ func lost():
 	midi_player.stop()
 	midi_predictor.stop()
 	gameLost = true
+	get_tree().change_scene_to_file("res://menus/level_select.tscn")
 	#add future lose logic here
 func gameWon():
 	PlayerData.updateValues(currentLevel,points)
+	get_tree().change_scene_to_file("res://menus/level_select.tscn")

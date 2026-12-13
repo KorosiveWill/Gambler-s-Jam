@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://l7kd2q0a6u4c" path="res://objects/key_listener.tscn" id="1_qc6i3"]
 [ext_resource type="MidiResource" uid="uid://dta82vw5rev5p" path="res://music/MusicBox-1.mid" id="3_d65c1"]
 [ext_resource type="MidiResource" uid="uid://c3at6kbwkamki" path="res://music/MusicBox-3.mid" id="4_n0b0m"]
+[ext_resource type="MidiResource" uid="uid://dmpdpkkk46acg" path="res://music/MusicBox-2.mid" id="5_2i5ty"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fok2u"]
 font_size = 30
@@ -21,19 +22,19 @@ listenerNum = 1
 
 [node name="down" parent="." unique_id=206813230 instance=ExtResource("1_qc6i3")]
 position = Vector2(542, 610)
-frame = 1
+frame = 11
 key_name = "button_W"
 listenerNum = 2
 
 [node name="up" parent="." unique_id=2070767578 instance=ExtResource("1_qc6i3")]
 position = Vector2(622, 610)
-frame = 2
+frame = 13
 key_name = "button_E"
 listenerNum = 3
 
 [node name="right" parent="." unique_id=290892831 instance=ExtResource("1_qc6i3")]
 position = Vector2(692, 610)
-frame = 3
+frame = 12
 key_name = "button_R"
 listenerNum = 4
 
@@ -68,3 +69,6 @@ midi = ExtResource("3_d65c1")
 
 [node name="MidiPredictor3" type="MidiPlayer" parent="." unique_id=387272511]
 midi = ExtResource("4_n0b0m")
+
+[node name="MidiPredictor2" type="MidiPlayer" parent="." unique_id=1397509225]
+midi = ExtResource("5_2i5ty")

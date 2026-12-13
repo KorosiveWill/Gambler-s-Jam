@@ -10,9 +10,9 @@ var midi_predictor
 @onready var combo_label: Label = $ComboLabel
 
 var currentLevel = "-1"
-var songFiles = ["res://music/MusicBox-1.wav", "", "res://music/MusicBox-3.wav"]
-var midiFiles = ["res://music/MusicBox-1.mid", "", "res://music/MusicBox-3.mid"]
-@onready var midiPredictors = [$MidiPredictor1, "",$MidiPredictor3]
+var songFiles = ["res://music/MusicBox-1.wav", "res://music/MusicBox-2.wav", "res://music/MusicBox-3.wav"]
+var midiFiles = ["res://music/MusicBox-1.mid", "res://music/MusicBox-3.mid", "res://music/MusicBox-3.mid"]
+@onready var midiPredictors = [$MidiPredictor1, $MidiPredictor2, $MidiPredictor3]
 
 @onready var listeners = [left,down,up,right]
 var listenerDistance : float = 610.0
@@ -29,15 +29,17 @@ var songBegan
 
 var points : int = 0
 var point_multiplier = 1
-var losePoints = -1000
+var losePoints = -2000
 var gameLost = false
+var speedIncrement = 0
 
 var combo = 0
 var comboLevel : String = "1":
 	set(value):
 		comboLevel = str(clamp(int(value),1,11))
+		point_multiplier = int(comboLevel)
 var comboDifferenceMade = false
-var comboLevels = {"11" : 11, "10": 10, "9": 9, "8": 8, "7": 7, "6": 6, "5": 5, "4": 4, "3": 3, "2": 2, "1": 0}
+var comboLevels = {"11" : 80, "10": 60, "9": 50, "8": 8, "7": 45, "6": 40, "5": 35, "4": 30, "3": 20, "2": 10, "1": 0}
 
 func updateStats():	
 	points_label.text = "Points: " + str(points)
@@ -56,18 +58,17 @@ func updateStats():
 			fakes = MASTER_FAKES
 			tracks = MASTER_TRACKS
 		"2","4","6","8","10": #increase speed
-			#fall_speed += 1
+			fall_speed += speedIncrement
 			pass
 		"5","11":
 			if comboLevel == "5":
-				#tracks = 8
-				pass
+				fall_speed += speedIncrement
 			if comboLevel == "11":
-				#tracks = 12
-				pass
+				fall_speed += speedIncrement
 		"3","7","9":
-			#gimmick notes
-			pass
+			fall_speed += speedIncrement
+	fallTimeRecip = fall_speed * 60 / listenerDistance #this is not the best way to do this but no time
+	fallTime = 1 / fallTimeRecip
 func _ready() -> void:
 	currentLevel = PlayerData.currentLevel
 	midi_predictor = midiPredictors[int(currentLevel) -1]
@@ -85,7 +86,6 @@ func initSong(midi: MidiPlayer,ASP : AudioStreamPlayer):
 	songBegan = true
 func _on_note(event,track):
 	#THIS IS FOR THE PREDICTOR
-	print(event.channel)
 	if event.channel >= 0 and event.channel <= tracks - 1:
 		if (event['subtype'] == MIDI_MESSAGE_NOTE_ON): # note on
 			var listenerNum

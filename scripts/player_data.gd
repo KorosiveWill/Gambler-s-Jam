@@ -2,14 +2,14 @@ extends Node
 var levels = { #contains score need to unlock, unlocked, and highscore
 "1" : [0, true, -1], 
 "2": [0, true, -1], 
-"3": [1000, false, -1],
-"4": [4000, false, -1],
-"5": [9000, false, -1],
-"6": [15000, false, -1],
-"7": [20000, false, -1],
-"9": [30000, false, -1],
-"10": [50000, false, -1],
-"11": [100000, false, -1]
+"3": [20000, false, -1],
+"4": [50000, false, -1],
+"5": [60000, false, -1],
+"6": [70000, false, -1],
+"7": [80000, false, -1],
+"9": [90000, false, -1],
+"10": [100000, false, -1],
+"11": [150000, false, -1]
 }
 var currentLevel = 0
 

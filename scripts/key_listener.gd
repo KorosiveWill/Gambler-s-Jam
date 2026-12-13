@@ -7,7 +7,7 @@ extends Sprite2D
 
 var firstNoteTimer #only used for early first note inputs
 var falling_key_queue = []
-var accuracies = {"Miss" = -300, "Decent" = 20, "Good" = 50, "Great" = 100, "Perfect" = 150}
+var accuracies = {"Miss" = -500, "Decent" = 20, "Good" = 50, "Great" = 100, "Perfect" = 150}
 var areasInside = {"Perfect" = false, "Great" = false, "Good" = false, "Decent" = false}
 
 func _ready() -> void:
@@ -33,14 +33,16 @@ func _process(delta: float) -> void:
 			bestArea = "Miss"
 			game_level.combo = 0
 			game_level.updateStats()
-		game_level.points += accuracies[bestArea] * game_level.point_multiplier
+			falling_key_queue.front().miss()
+		print(game_level.point_multiplier /3)
+		game_level.points += accuracies[bestArea] * game_level.point_multiplier / 3
 		#print(bestArea)
 func CreateFallingKey(fspeed):
 	var fk_inst = falling_key.instantiate()
 	fk_inst.fall_speed = fspeed
 	fk_inst.keyListener = self
 	get_tree().get_root().call_deferred("add_child",fk_inst)
-	fk_inst.Setup(position.x, frame + 4)
+	fk_inst.Setup(position.x, frame)
 	
 	falling_key_queue.push_back(fk_inst)
 

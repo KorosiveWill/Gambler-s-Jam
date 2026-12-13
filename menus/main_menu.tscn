@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dsmxooje5f2hf"]
+
+[ext_resource type="Script" uid="uid://iqn0dj3k68df" path="res://scripts/main_menu.gd" id="1_8gy84"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fok2u"]
+font_size = 50
+
+[node name="Main Menu" type="Control" unique_id=1340796272]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8gy84")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=573064169]
+
+[node name="bg" type="ColorRect" parent="." unique_id=435634468]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.046718344, 0.22842473, 0.37659484, 1)
+
+[node name="title" type="Label" parent="." unique_id=1028499330]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_right = 150.0
+offset_bottom = 69.0
+grow_horizontal = 2
+text = "Game Name"
+label_settings = SubResource("LabelSettings_fok2u")
+
+[node name="play" type="Button" parent="." unique_id=1304615568]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -50.0
+offset_right = 100.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "Play"
+
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]

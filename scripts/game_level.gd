@@ -3,7 +3,7 @@ extends Node2D
 @onready var down: Sprite2D = $down
 @onready var up: Sprite2D = $up
 @onready var right: Sprite2D = $right
-@onready var midi_player: MidiPlayer = $MidiPlayer
+@onready var midi_player = $MidiPlayer
 @onready var song_player: AudioStreamPlayer = $SongPlayer
 var midi_predictor
 @onready var points_label: Label = $Points
@@ -87,11 +87,10 @@ func _ready() -> void:
 	song_player.stream = load(songFiles[int(currentLevel)-1])
 	initSong(midi_player,song_player)
 	midi_player.finished.connect(gameWon)
-func initSong(midi: MidiPlayer,ASP : AudioStreamPlayer):
+func initSong(midi : MidiPlayer,ASP : AudioStreamPlayer):
 	midi_predictor.note.connect(_on_note)
-	#midi.note.connect(_on_music_note) not needed 
 	midi_predictor.play()
-	await get_tree().create_timer(fallTime).timeout
+	midi_predictor.current_time = fallTime
 	midi.link_audio_stream_player([ASP])
 	midi.play()
 	songBegan = true

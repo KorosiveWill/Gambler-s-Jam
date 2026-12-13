@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bv4ainlk5ut3o"]
 
 [ext_resource type="Script" uid="uid://c22gs2yrqn87f" path="res://menus/level_select.gd" id="1_x5a0v"]
-[ext_resource type="Texture2D" uid="uid://b2vof6qxnowso" path="res://art/GearsBg(ForMM.png" id="2_a00cd"]
+[ext_resource type="Texture2D" uid="uid://dtkdhdkfnwy2c" path="res://art/mmclicked.png" id="2_a00cd"]
+[ext_resource type="Texture2D" uid="uid://c0x4i7wy3eccc" path="res://art/gears.png" id="3_ihgok"]
 
 [node name="level_select" type="Node2D" unique_id=1117664603]
 script = ExtResource("1_x5a0v")
@@ -14,12 +15,12 @@ offset_top = -324.0
 offset_right = 580.0
 offset_bottom = 322.0
 
-[node name="bg" type="TextureRect" parent="Control" unique_id=64719770]
-layout_mode = 0
-offset_right = 1149.0
-offset_bottom = 651.0
-scale = Vector2(0.8, 0.8)
+[node name="bg" type="Sprite2D" parent="Control" unique_id=1340400287]
+position = Vector2(575.99994, 322.99997)
 texture = ExtResource("2_a00cd")
+hframes = 4
+vframes = 10
+frame = 39
 
 [node name="Play" type="Button" parent="." unique_id=1754994707]
 anchors_preset = 15
@@ -50,5 +51,15 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 10
 text = "Use scroll wheel to switch levels"
 horizontal_alignment = 1
+
+[node name="gear" type="Sprite2D" parent="." unique_id=1608910640]
+modulate = Color(0.15847242, 0.15847227, 0.15847233, 1)
+position = Vector2(0, -320)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("3_ihgok")
+hframes = 4
+vframes = 3
+
+[node name="gearsfx" type="AudioStreamPlayer2D" parent="." unique_id=1586540557]
 
 [connection signal="pressed" from="Play" to="." method="_on_play_pressed"]

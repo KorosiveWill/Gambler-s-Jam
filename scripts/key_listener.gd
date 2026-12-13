@@ -29,6 +29,7 @@ func _process(delta: float) -> void:
 				game_level.combo += 1
 				game_level.updateStats()
 				game_level.music_box.play("crank")
+				game_level.points += accuracies[bestArea] * clamp(game_level.point_multiplier / 2, 1, 5)
 				break
 		if bestArea == null:
 			bestArea = "Miss"
@@ -36,9 +37,12 @@ func _process(delta: float) -> void:
 			game_level.music_box.pause()
 			game_level.updateStats()
 			falling_key_queue.front().miss()
-		print(game_level.point_multiplier /3)
-		game_level.points += accuracies[bestArea] * game_level.point_multiplier / 3
-		#print(bestArea)
+			var missPenalty = -500
+			if game_level.points > 10000:
+				missPenalty = -1000
+			if game_level.points > 100000:
+				missPenalty = -10000
+			game_level.points += missPenalty
 func CreateFallingKey(fspeed):
 	var fk_inst = falling_key.instantiate()
 	fk_inst.fall_speed = fspeed

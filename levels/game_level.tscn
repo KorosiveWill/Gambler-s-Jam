@@ -324,7 +324,7 @@ midi = ExtResource("5_2i5ty")
 position = Vector2(956, 102)
 scale = Vector2(1.6, 1.6)
 sprite_frames = SubResource("SpriteFrames_8o3p7")
-frame_progress = 0.66374445
+frame_progress = 0.18367322
 
 [node name="musicBox" type="AnimatedSprite2D" parent="." unique_id=252314895]
 position = Vector2(645, 467)

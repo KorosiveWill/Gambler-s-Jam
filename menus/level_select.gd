@@ -8,12 +8,23 @@ var cdTime = 0.2
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton  and not cooldown:
+		var rot = $gear.rotation
+		var gearSounds = [preload("uid://bhciwe4ho8cpw"), preload("uid://ddrfqatcypy3h")]
+		var sound = gearSounds.pick_random()
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			var tween = get_tree().create_tween()
+			tween.tween_property($gear,"rotation",rot + deg_to_rad(45) ,1.2)
 			level = str(clamp(int(level) + 1,1,3))
 			cooldown = true
+			$gearsfx.stream = sound
+			$gearsfx.play()
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			var tween = get_tree().create_tween()
+			tween.tween_property($gear,"rotation",rot - deg_to_rad(45) ,1.2)
 			level = str(clamp(int(level) - 1,1,3))
 			cooldown = true
+			$gearsfx.stream = sound
+			$gearsfx.play()
 		playButton.text = "Level " + level
 		highscore.text = "High Score: "  + str(PlayerData.levels[level][2])
 		if cooldown:

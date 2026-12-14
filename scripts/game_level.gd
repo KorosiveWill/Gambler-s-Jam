@@ -13,10 +13,10 @@ var midi_predictor
 @onready var flame: AnimatedSprite2D = $flame
 
 var currentLevel = "-1"
-var songFiles = ["res://music/MusicBox-1.wav", "res://music/MusicBox-2.wav", "res://music/MusicBox-3.wav"]
-var midiFiles = ["res://music/MusicBox-1.mid", "res://music/MusicBox-3.mid", "res://music/MusicBox-3.mid"]
-@onready var midiPredictors = [$MidiPredictor1, $MidiPredictor2, $MidiPredictor3]
-
+var songFiles = ["res://music/MusicBox-1.wav", "res://music/MusicBox-2.wav", "res://music/MusicBox-3.wav","res://music/MusicBox-4.wav"]
+var midiFiles = ["res://music/MusicBox-1.mid", "res://music/MusicBox-3.mid", "res://music/MusicBox-3.mid","res://music/MusicBox-4.mid"]
+@onready var midiPredictors = [$MidiPredictor1, $MidiPredictor2, $MidiPredictor3,$MidiPredictor4]
+@onready var backgrounds = [preload("uid://dkbb6xw6rrpu6")]
 @onready var listeners = [left,down,up,right]
 var listenerDistance : float = 610.0
 const MASTER_SPEED = 5
@@ -51,10 +51,12 @@ func updateStats():
 		#LOSING LOGIC
 		lost()
 	if combo == 0:
-		comboLevel == "1"
+		comboLevel = "1"
+		flame.visible = false
 	for level in comboLevels:
-		if combo >= comboLevels[level]:
+		if combo > comboLevels[level] and int(level) > int(comboLevel):
 			comboLevel = level
+			$comboSfx.play()
 			break
 	combo_label.text = str(combo)
 	level_label.text = comboLevel
@@ -80,8 +82,16 @@ func updateStats():
 	fallTimeRecip = fall_speed * 60 / listenerDistance #this is not the best way to do this but no time
 	fallTime = 1 / fallTimeRecip
 func _ready() -> void:
+	$Control/birds.play('fly')
+	$Control/animationplayer.play('birds')
 	flame.visible = false
 	currentLevel = PlayerData.currentLevel
+	if currentLevel == "1" or currentLevel == "2":
+		$Control/bg.play("day")
+	elif currentLevel == "3":
+		$Control/bg.play("evening")
+	elif currentLevel == "4":
+		$Control/bg.play("night")
 	midi_predictor = midiPredictors[int(currentLevel) -1]
 	midi_player.midi.load_file(midiFiles[int(currentLevel) - 1])
 	song_player.stream = load(songFiles[int(currentLevel)-1])

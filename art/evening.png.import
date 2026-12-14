@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0x4i7wy3eccc"
-path="res://.godot/imported/gears.png-997e9cea6e4c790518d7e31ba25e3202.ctex"
+uid="uid://ct8xgjovtgffw"
+path="res://.godot/imported/evening.png-ab2551a1efd08952202323d52b20d340.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/gears.png"
-dest_files=["res://.godot/imported/gears.png-997e9cea6e4c790518d7e31ba25e3202.ctex"]
+source_file="res://art/evening.png"
+dest_files=["res://.godot/imported/evening.png-ab2551a1efd08952202323d52b20d340.ctex"]
 
 [params]
 

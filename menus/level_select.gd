@@ -13,20 +13,20 @@ func _input(event: InputEvent) -> void:
 		var sound = gearSounds.pick_random()
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			var tween = get_tree().create_tween()
-			tween.tween_property($gear,"rotation",rot + deg_to_rad(45) ,1.2)
-			level = str(clamp(int(level) + 1,1,3))
+			tween.tween_property($gear,"rotation",rot + deg_to_rad(30) ,1.2)
+			level = str(clamp(int(level) + 1,1,4))
 			cooldown = true
 			$gearsfx.stream = sound
 			$gearsfx.play()
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			var tween = get_tree().create_tween()
-			tween.tween_property($gear,"rotation",rot - deg_to_rad(45) ,1.2)
-			level = str(clamp(int(level) - 1,1,3))
+			tween.tween_property($gear,"rotation",rot - deg_to_rad(30) ,1.2)
+			level = str(clamp(int(level) - 1,1,4))
 			cooldown = true
 			$gearsfx.stream = sound
 			$gearsfx.play()
-		playButton.text = "Level " + level
-		highscore.text = "High Score: "  + str(PlayerData.levels[level][2])
+		$levelName.text = "Level " + level
+		highscore.text = "High Score: \n"  + str(PlayerData.levels[level][2])
 		if cooldown:
 			await get_tree().create_timer(cdTime).timeout
 			cooldown = false

@@ -1,0 +1,14 @@
+[remap]
+
+importer="com.nlaha.godotmidi"
+type="MidiResource"
+uid="uid://dbrtlqdtr0cnw"
+path="res://.godot/imported/poop.midi.mid-c46a3729bc95d64c8434f5b31ff7b979.res"
+
+[deps]
+
+source_file="res://music/poop.midi.mid"
+dest_files=["res://.godot/imported/poop.midi.mid-c46a3729bc95d64c8434f5b31ff7b979.res"]
+
+[params]
+

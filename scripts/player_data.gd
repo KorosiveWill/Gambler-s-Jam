@@ -2,8 +2,8 @@ extends Node
 var levels = { #contains score need to unlock, unlocked, and highscore
 "1" : [0, true, 0], 
 "2": [0, true, 0], 
-"3": [20000, false, 0],
-"4": [50000, false, 0],
+"3": [0, false, 0],
+"4": [0, false, 0],
 "5": [60000, false, 0],
 "6": [70000, false, 0],
 "7": [80000, false, 0],
@@ -12,7 +12,6 @@ var levels = { #contains score need to unlock, unlocked, and highscore
 "11": [150000, false, 0]
 }
 var currentLevel = 0
-
 func updateValues(thisLevel, score):
 	#update thislevesl high score
 	print(thisLevel)

@@ -23,9 +23,10 @@ func _process(delta: float) -> void:
 		for area in areasInside:
 			if areasInside[area] == true:
 				bestArea = area
+				$hitfx.global_position.y = falling_key_queue.front().global_position.y
+				$hitfx.play("hit")
 				var key_to_pop = falling_key_queue.pop_front()
 				key_to_pop.queue_free()
-				#ADD HIT ANIMATIONS HERE
 				game_level.combo += 1
 				game_level.updateStats()
 				game_level.music_box.play("crank")
@@ -48,7 +49,7 @@ func CreateFallingKey(fspeed):
 	fk_inst.fall_speed = fspeed
 	fk_inst.keyListener = self
 	get_tree().get_root().call_deferred("add_child",fk_inst)
-	fk_inst.Setup(position.x, frame)
+	fk_inst.Setup(position.x, frame + 12)
 	
 	falling_key_queue.push_back(fk_inst)
 

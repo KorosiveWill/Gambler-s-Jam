@@ -2,7 +2,37 @@
 
 [ext_resource type="Script" uid="uid://c22gs2yrqn87f" path="res://menus/level_select.gd" id="1_x5a0v"]
 [ext_resource type="Texture2D" uid="uid://dtkdhdkfnwy2c" path="res://art/mmclicked.png" id="2_a00cd"]
-[ext_resource type="Texture2D" uid="uid://c0x4i7wy3eccc" path="res://art/gears.png" id="3_ihgok"]
+[ext_resource type="StyleBox" uid="uid://bop5j57eisgxc" path="res://art/buttonstyle.tres" id="3_an5vc"]
+[ext_resource type="Texture2D" uid="uid://buobu6gcdp76a" path="res://art/gear.png" id="4_an5vc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_an5vc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opf47"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 5
 
 [node name="level_select" type="Node2D" unique_id=1117664603]
 script = ExtResource("1_x5a0v")
@@ -23,42 +53,62 @@ vframes = 10
 frame = 39
 
 [node name="Play" type="Button" parent="." unique_id=1754994707]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 200.0
+offset_right = 100.0
+offset_bottom = 280.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-text = "Level 1"
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = ExtResource("3_an5vc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_an5vc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_opf47")
+text = "Play"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=990251910]
 
 [node name="highscore" type="Label" parent="." unique_id=1699409351]
+offset_left = -217.0
+offset_top = -64.0
+offset_right = 224.0
+offset_bottom = -9.0
+theme_override_font_sizes/font_size = 25
+text = "High Score: 
+0"
+horizontal_alignment = 1
+
+[node name="levelName" type="Label" parent="." unique_id=795807158]
 offset_left = -221.0
-offset_top = -53.0
+offset_top = -17.5
 offset_right = 220.0
-offset_bottom = -30.0
-text = "High Score: 0"
+offset_bottom = 18.5
+theme_override_font_sizes/font_size = 35
+text = "Level 1"
 horizontal_alignment = 1
 
 [node name="helpText" type="Label" parent="." unique_id=842257449]
 offset_left = -219.0
-offset_top = 27.0
+offset_top = 295.0
 offset_right = 222.0
-offset_bottom = 50.0
+offset_bottom = 318.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 20
 text = "Use scroll wheel to switch levels"
 horizontal_alignment = 1
 
 [node name="gear" type="Sprite2D" parent="." unique_id=1608910640]
 modulate = Color(0.15847242, 0.15847227, 0.15847233, 1)
-position = Vector2(0, -320)
-scale = Vector2(1.2, 1.2)
-texture = ExtResource("3_ihgok")
-hframes = 4
-vframes = 3
+position = Vector2(0, -350)
+rotation = 0.17453292
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("4_an5vc")
 
 [node name="gearsfx" type="AudioStreamPlayer2D" parent="." unique_id=1586540557]
 

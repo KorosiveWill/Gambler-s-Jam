@@ -825,7 +825,7 @@ offset_bottom = 648.0
 
 [node name="bg" type="AnimatedSprite2D" parent="Control" unique_id=1456369174]
 position = Vector2(574, 360)
-scale = Vector2(0.9, 0.9)
+scale = Vector2(0.91, 0.91)
 sprite_frames = SubResource("SpriteFrames_dhfk6")
 animation = &"day"
 
@@ -899,9 +899,9 @@ position = Vector2(972, 139)
 sprite_frames = SubResource("SpriteFrames_3n7cs")
 
 [node name="ComboLabel" type="Label" parent="." unique_id=1089620237]
-offset_left = 989.00006
+offset_left = 991.0
 offset_top = 124.0
-offset_right = 1090.9504
+offset_right = 1092.9504
 offset_bottom = 175.0
 rotation = -0.08726646
 theme_override_font_sizes/font_size = 60
@@ -921,14 +921,14 @@ label_settings = SubResource("LabelSettings_fok2u")
 horizontal_alignment = 1
 
 [node name="Points" type="Label" parent="." unique_id=1432454131]
-offset_left = 999.0
+offset_left = 865.0
 offset_top = 597.0
-offset_right = 1155.0
+offset_right = 1142.0
 offset_bottom = 648.0
 theme_override_font_sizes/font_size = 30
 text = "Points: 0"
 label_settings = SubResource("LabelSettings_5kejm")
-horizontal_alignment = 1
+horizontal_alignment = 2
 
 [node name="comboSfx" type="AudioStreamPlayer2D" parent="." unique_id=766154556]
 stream = ExtResource("13_jkcp4")

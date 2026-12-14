@@ -47,6 +47,7 @@ offset_bottom = 322.0
 
 [node name="bg" type="Sprite2D" parent="Control" unique_id=1340400287]
 position = Vector2(575.99994, 322.99997)
+scale = Vector2(1.01, 1.01)
 texture = ExtResource("2_a00cd")
 hframes = 4
 vframes = 10
